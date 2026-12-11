@@ -941,6 +941,63 @@ a {
   border-top: 1px solid var(--border-subtle);
 }
 
+/* Modal Overlay (Change Password) */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  background-color: rgba(34, 21, 14, 0.52);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 430px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 26px 26px 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.modal-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  color: var(--espresso);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color var(--transition);
+}
+
+.modal-close-btn:hover {
+  background-color: var(--bg-blush-soft);
+}
+
+.modal-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
 /* Toast Notification */
 .toast {
   position: fixed;
@@ -1029,7 +1086,8 @@ a {
     border-top: 1px dashed var(--border-subtle);
   }
 
-  .sync-label {
+  .sync-label,
+  .hide-xs {
     display: none;
   }
 

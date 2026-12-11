@@ -36,7 +36,7 @@ Proyecto estático liviano sin pasos de build (HTML5 + CSS3 + JavaScript vanilla
 4. **Modal de detalle y personalización** para elegir tamaño (`20 cm` / `26 cm`), ingresar nombre, fecha estimada (mínimo 48 hs de anticipación) y aclaraciones/dedicatoria antes de abrir WhatsApp.
 5. **Secciones informativas:** Tortas personalizadas y rellenos, guía *Cómo hacer tu pedido* (48 hs de anticipación, retiro en San Miguel) e *Historia* del emprendimiento.
 6. **Taller de Presupuestos privado (`/presupuestos`):**
-   - Acceso protegido con usuario y contraseña configurados en variables de entorno privadas de Vercel (`PRESUPUESTOS_USER`, `PRESUPUESTOS_PASS`, `PRESUPUESTOS_SESSION_SECRET`).
+   - Acceso protegido con usuario y contraseña iniciales en variables de entorno privadas de Vercel (`PRESUPUESTOS_USER`, `PRESUPUESTOS_PASS`, `PRESUPUESTOS_SESSION_SECRET`), con opción de **cambiar contraseña desde el propio portal** (almacenada con hash `scrypt` + salt único en `presupuestos/auth.json` dentro de Vercel Blob privado).
    - Gestión de materias primas (envase, unidad `g`/`ml`/`u`, precio actual y cálculo automático por gramo/unidad).
    - Calculadora de tortas con insumos, deco/extras puntuales, % gastos operativos, mano de obra, % margen de ganancia y redondeo inteligente.
    - Historial sincronizado en la nube (Vercel Blob privado) con acciones de editar, recalcular a precios actuales, duplicar, exportar respaldo JSON y copiar presupuesto formateado para enviar al cliente por WhatsApp.

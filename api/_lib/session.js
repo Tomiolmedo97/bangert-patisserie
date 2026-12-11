@@ -1,7 +1,9 @@
 import crypto from 'node:crypto';
+import { get, put } from '@vercel/blob';
 
 export const SESSION_COOKIE_NAME = 'bp_presupuestos_session';
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 30; // 30 días
+const AUTH_BLOB_PATHNAME = 'presupuestos/auth.json';
 
 function sha256Buffer(value) {
   return crypto.createHash('sha256').update(String(value || ''), 'utf8').digest();
@@ -19,7 +21,63 @@ function getSessionSecret() {
   return secret;
 }
 
-export function verifyCredentials(username, password) {
+export function hashPassword(password, salt = crypto.randomBytes(16).toString('hex')) {
+  const derived = crypto.scryptSync(String(password), salt, 64).toString('hex');
+  return { salt, passwordHash: derived };
+}
+
+export function verifyPasswordHash(password, salt, expectedHash) {
+  if (!salt || !expectedHash) return false;
+  const derived = crypto.scryptSync(String(password || ''), salt, 64);
+  const expected = Buffer.from(String(expectedHash), 'hex');
+  if (derived.length !== expected.length) return false;
+  return crypto.timingSafeEqual(derived, expected);
+}
+
+export async function readStoredAuth() {
+  try {
+    const result = await get(AUTH_BLOB_PATHNAME, {
+      access: 'private',
+      useCache: false,
+    });
+    if (!result || result.statusCode !== 200) {
+      return null;
+    }
+    return await new Response(result.stream).json();
+  } catch (err) {
+    const status = err?.statusCode || err?.status;
+    if (status === 404 || String(err?.name || '').includes('NotFound')) {
+      return null;
+    }
+    console.error('readStoredAuth error:', err);
+    return null;
+  }
+}
+
+export async function saveStoredPassword(username, newPassword) {
+  const normalizedUser = String(username || '').trim().toLowerCase();
+  const { salt, passwordHash } = hashPassword(newPassword);
+  const updatedAt = new Date().toISOString();
+
+  const payload = {
+    version: 1,
+    username: normalizedUser,
+    salt,
+    passwordHash,
+    updatedAt,
+  };
+
+  await put(AUTH_BLOB_PATHNAME, JSON.stringify(payload, null, 2), {
+    access: 'private',
+    allowOverwrite: true,
+    addRandomSuffix: false,
+    contentType: 'application/json',
+  });
+
+  return { updatedAt };
+}
+
+export async function verifyCredentials(username, password) {
   const expectedUser = (process.env.PRESUPUESTOS_USER || '').trim().toLowerCase();
   const expectedPass = process.env.PRESUPUESTOS_PASS || '';
 
@@ -29,6 +87,13 @@ export function verifyCredentials(username, password) {
 
   const normalizedInputUser = String(username || '').trim().toLowerCase();
   const inputPass = String(password || '');
+
+  const stored = await readStoredAuth();
+  if (stored?.salt && stored?.passwordHash) {
+    const validUser = safeEqual(normalizedInputUser, stored.username || expectedUser);
+    const validPass = verifyPasswordHash(inputPass, stored.salt, stored.passwordHash);
+    return validUser && validPass;
+  }
 
   return safeEqual(normalizedInputUser, expectedUser) && safeEqual(inputPass, expectedPass);
 }

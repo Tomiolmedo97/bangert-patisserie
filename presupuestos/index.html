@@ -119,6 +119,19 @@
               <span class="sync-label" id="sync-label">Sincronizado</span>
             </span>
 
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              id="open-password-modal-btn"
+              title="Cambiar contraseña"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+              <span class="hide-xs">Contraseña</span>
+            </button>
+
             <button type="button" class="btn btn-outline btn-sm" id="logout-btn">
               Salir
             </button>
@@ -546,6 +559,80 @@
           </div>
         </section>
       </main>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div
+      class="modal-overlay hidden"
+      id="password-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="password-modal-title"
+    >
+      <div class="modal-card">
+        <div class="modal-card-header">
+          <div>
+            <span class="auth-kicker">Seguridad</span>
+            <h2 class="panel-title" id="password-modal-title" style="margin-bottom: 0">
+              Cambiar contraseña
+            </h2>
+          </div>
+          <button type="button" class="modal-close-btn" id="close-password-modal-btn" aria-label="Cerrar">
+            ✕
+          </button>
+        </div>
+
+        <form class="auth-form" id="change-password-form">
+          <div class="field">
+            <label for="pwd-current" class="field-label">Contraseña actual</label>
+            <input
+              type="password"
+              id="pwd-current"
+              class="input"
+              autocomplete="current-password"
+              placeholder="Ingresá tu contraseña actual"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="pwd-new" class="field-label">Nueva contraseña</label>
+            <input
+              type="password"
+              id="pwd-new"
+              class="input"
+              autocomplete="new-password"
+              minlength="6"
+              placeholder="Mínimo 6 caracteres"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="pwd-confirm" class="field-label">Confirmar nueva contraseña</label>
+            <input
+              type="password"
+              id="pwd-confirm"
+              class="input"
+              autocomplete="new-password"
+              minlength="6"
+              placeholder="Repetí la nueva contraseña"
+              required
+            />
+          </div>
+
+          <div class="auth-error hidden" id="change-password-error" role="alert"></div>
+
+          <div class="modal-card-actions">
+            <button type="button" class="btn btn-outline" id="cancel-password-modal-btn">
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-primary" id="change-password-submit">
+              Guardar contraseña
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
 
     <!-- Toast -->

@@ -100,6 +100,16 @@
     loginError: document.getElementById('login-error'),
     loginSubmit: document.getElementById('login-submit'),
     logoutBtn: document.getElementById('logout-btn'),
+    openPasswordModalBtn: document.getElementById('open-password-modal-btn'),
+    passwordModal: document.getElementById('password-modal'),
+    closePasswordModalBtn: document.getElementById('close-password-modal-btn'),
+    cancelPasswordModalBtn: document.getElementById('cancel-password-modal-btn'),
+    changePasswordForm: document.getElementById('change-password-form'),
+    pwdCurrent: document.getElementById('pwd-current'),
+    pwdNew: document.getElementById('pwd-new'),
+    pwdConfirm: document.getElementById('pwd-confirm'),
+    changePasswordError: document.getElementById('change-password-error'),
+    changePasswordSubmit: document.getElementById('change-password-submit'),
     syncBadge: document.getElementById('sync-badge'),
     syncLabel: document.getElementById('sync-label'),
     tabCountIngredients: document.getElementById('tab-count-ingredients'),
@@ -430,8 +440,78 @@
       credentials: 'same-origin',
     }).catch(() => {});
     state.user = null;
+    closePasswordModal();
     showLoginScreen();
     showToast('Sesión cerrada');
+  }
+
+  function openPasswordModal() {
+    el.changePasswordForm.reset();
+    el.changePasswordError.classList.add('hidden');
+    el.passwordModal.classList.remove('hidden');
+    el.pwdCurrent.focus();
+  }
+
+  function closePasswordModal() {
+    el.passwordModal.classList.add('hidden');
+    el.changePasswordForm.reset();
+    el.changePasswordError.classList.add('hidden');
+  }
+
+  async function handleChangePasswordSubmit(e) {
+    e.preventDefault();
+    el.changePasswordError.classList.add('hidden');
+
+    const currentPassword = el.pwdCurrent.value;
+    const newPassword = el.pwdNew.value;
+    const confirmPassword = el.pwdConfirm.value;
+
+    if (newPassword.length < 6) {
+      el.changePasswordError.textContent = 'La nueva contraseña debe tener al menos 6 caracteres.';
+      el.changePasswordError.classList.remove('hidden');
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      el.changePasswordError.textContent = 'Las contraseñas nuevas no coinciden.';
+      el.changePasswordError.classList.remove('hidden');
+      return;
+    }
+
+    el.changePasswordSubmit.disabled = true;
+    el.changePasswordSubmit.textContent = 'Guardando...';
+
+    try {
+      const res = await fetch('/api/presupuestos-auth', {
+        method: 'PUT',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currentPassword, newPassword }),
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (res.status === 401 && data.error === 'Sesión no autorizada.') {
+        closePasswordModal();
+        showLoginScreen();
+        return;
+      }
+
+      if (!res.ok || !data.ok) {
+        el.changePasswordError.textContent = data.error || 'No se pudo cambiar la contraseña.';
+        el.changePasswordError.classList.remove('hidden');
+        return;
+      }
+
+      closePasswordModal();
+      showToast('¡Contraseña actualizada correctamente! ✓');
+    } catch (err) {
+      console.error(err);
+      el.changePasswordError.textContent = 'Error de conexión. Intentá nuevamente.';
+      el.changePasswordError.classList.remove('hidden');
+    } finally {
+      el.changePasswordSubmit.disabled = false;
+      el.changePasswordSubmit.textContent = 'Guardar contraseña';
+    }
   }
 
   // ==========================================================================
@@ -939,9 +1019,21 @@
   // Event Binding
   // ==========================================================================
   function bindEvents() {
-    // Login & Logout
+    // Login & Logout & Password Change
     el.loginForm.addEventListener('submit', handleLoginSubmit);
     el.logoutBtn.addEventListener('click', handleLogout);
+    el.openPasswordModalBtn.addEventListener('click', openPasswordModal);
+    el.closePasswordModalBtn.addEventListener('click', closePasswordModal);
+    el.cancelPasswordModalBtn.addEventListener('click', closePasswordModal);
+    el.changePasswordForm.addEventListener('submit', handleChangePasswordSubmit);
+    el.passwordModal.addEventListener('click', (e) => {
+      if (e.target === el.passwordModal) closePasswordModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !el.passwordModal.classList.contains('hidden')) {
+        closePasswordModal();
+      }
+    });
 
     el.togglePassBtn.addEventListener('click', () => {
       const isPass = el.loginPass.type === 'password';
