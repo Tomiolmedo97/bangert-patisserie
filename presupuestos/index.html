@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Taller de Presupuestos — Bangert Patisserie</title>
+
+    <link rel="icon" type="image/jpeg" href="/assets/images/logo-bangert.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/presupuestos/styles.css" />
+  </head>
+  <body>
+    <!-- Initial Session Check -->
+    <section class="auth-screen" id="loading-screen">
+      <div class="auth-card" style="text-align: center">
+        <img
+          src="/assets/images/logo-bangert.jpg"
+          alt="Bangert Patisserie"
+          class="auth-logo"
+        />
+        <p class="auth-subtitle">Verificando acceso al taller...</p>
+      </div>
+    </section>
+
+    <!-- Login Gate -->
+    <section class="auth-screen hidden" id="login-screen">
+      <div class="auth-card">
+        <img
+          src="/assets/images/logo-bangert.jpg"
+          alt="Logo Bangert Patisserie"
+          class="auth-logo"
+        />
+        <div class="auth-header">
+          <span class="auth-kicker">Acceso Privado</span>
+          <h1 class="auth-title">Taller de Presupuestos</h1>
+          <p class="auth-subtitle">
+            Ingresá para administrar tus materias primas y calcular costos de tortas.
+          </p>
+        </div>
+
+        <form class="auth-form" id="login-form" autocomplete="on">
+          <div class="field">
+            <label for="login-user" class="field-label">Usuario</label>
+            <input
+              type="text"
+              id="login-user"
+              name="username"
+              class="input"
+              placeholder="Ej: celeste"
+              autocomplete="username"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="login-pass" class="field-label">Contraseña</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="login-pass"
+                name="password"
+                class="input"
+                placeholder="Tu contraseña"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                id="toggle-pass-btn"
+                aria-label="Mostrar u ocultar contraseña"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-error hidden" id="login-error" role="alert"></div>
+
+          <button type="submit" class="btn btn-primary" id="login-submit" style="width: 100%; margin-top: 4px">
+            Ingresar al taller
+          </button>
+        </form>
+
+        <a href="/" class="auth-footer-link">← Volver al catálogo público</a>
+      </div>
+    </section>
+
+    <!-- Authenticated App Shell -->
+    <div id="app-shell" class="hidden">
+      <header class="app-header">
+        <div class="app-header-inner">
+          <div class="shell-brand">
+            <img
+              src="/assets/images/logo-bangert.jpg"
+              alt="Bangert Patisserie"
+              class="shell-logo"
+            />
+            <div>
+              <div class="shell-brand-title">Bangert Patisserie</div>
+              <div class="shell-brand-sub">Taller de Presupuestos</div>
+            </div>
+          </div>
+
+          <div class="shell-right">
+            <span class="sync-badge" id="sync-badge" title="Sincronizado en Vercel Blob">
+              <span class="sync-dot"></span>
+              <span class="sync-label" id="sync-label">Sincronizado</span>
+            </span>
+
+            <button type="button" class="btn btn-outline btn-sm" id="logout-btn">
+              Salir
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <nav class="tabs-bar" aria-label="Secciones del taller">
+        <div class="tabs-inner">
+          <button type="button" class="tab-btn active" data-tab="calculator">
+            Calculadora
+          </button>
+          <button type="button" class="tab-btn" data-tab="ingredients">
+            Materias Primas
+            <span class="tab-count" id="tab-count-ingredients">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="quotes">
+            Presupuestos Guardados
+            <span class="tab-count" id="tab-count-quotes">0</span>
+          </button>
+        </div>
+      </nav>
+
+      <main class="app-main">
+        <!-- TAB 1: CALCULATOR -->
+        <section id="tab-calculator">
+          <div class="calc-layout">
+            <div class="calc-left">
+              <div class="editing-banner hidden" id="editing-banner">
+                <span id="editing-banner-text">Editando presupuesto guardado</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="cancel-edit-btn">
+                  Crear uno nuevo
+                </button>
+              </div>
+
+              <!-- 1. Cake Info -->
+              <div class="panel-card">
+                <h2 class="panel-title">1. Datos de la torta</h2>
+                <p class="panel-subtitle">
+                  Definí qué torta estás cotizando y para quién es el presupuesto.
+                </p>
+
+                <div class="form-grid-2" style="margin-bottom: 12px">
+                  <div class="field">
+                    <label for="q-cake-name" class="field-label">Torta / Producto</label>
+                    <input
+                      type="text"
+                      id="q-cake-name"
+                      class="input"
+                      list="cake-suggestions"
+                      placeholder="Ej: Cheesecake Pistacho"
+                    />
+                    <datalist id="cake-suggestions">
+                      <option value="Cheesecake Pistacho"></option>
+                      <option value="Cheesecake Frutos Rojos"></option>
+                      <option value="Cheesecake Maracuyá"></option>
+                      <option value="Tarta de Frutilla"></option>
+                      <option value="Tarta Havannet"></option>
+                      <option value="Key Lime Pie"></option>
+                      <option value="Torta Matilda"></option>
+                      <option value="Torta Matilda Sin Azúcar"></option>
+                      <option value="Rogel"></option>
+                      <option value="Brownie Dúo"></option>
+                      <option value="Torta Chajá"></option>
+                      <option value="Torta Personalizada Floral"></option>
+                      <option value="Torta Personalizada Vintage"></option>
+                      <option value="Torta Personalizada Bautismo"></option>
+                      <option value="Torta Personalizada Infantil"></option>
+                    </datalist>
+                  </div>
+
+                  <div class="field">
+                    <label for="q-client" class="field-label">Cliente (opcional)</label>
+                    <input
+                      type="text"
+                      id="q-client"
+                      class="input"
+                      placeholder="Ej: Sofía García"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-grid-3">
+                  <div class="field">
+                    <label for="q-size" class="field-label">Tamaño</label>
+                    <select id="q-size" class="select">
+                      <option value="20 cm">20 cm diámetro</option>
+                      <option value="26 cm">26 cm diámetro</option>
+                      <option value="Especial / Dos pisos">Especial / Dos pisos</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="q-servings" class="field-label">Porciones</label>
+                    <input
+                      type="number"
+                      id="q-servings"
+                      class="input num"
+                      min="1"
+                      step="1"
+                      value="12"
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="q-date" class="field-label">Fecha entrega</label>
+                    <input type="date" id="q-date" class="input" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Ingredients -->
+              <div class="panel-card">
+                <h2 class="panel-title">2. Materias primas de la receta</h2>
+                <p class="panel-subtitle">
+                  Elegí cada insumo y la cantidad usada (gramos, mililitros o unidades).
+                </p>
+
+                <div class="add-row">
+                  <div class="field">
+                    <label for="pick-ingredient" class="field-label">Insumo</label>
+                    <select id="pick-ingredient" class="select"></select>
+                  </div>
+
+                  <div class="field">
+                    <label for="pick-qty" class="field-label">Cantidad</label>
+                    <div class="qty-wrap">
+                      <input
+                        type="number"
+                        id="pick-qty"
+                        class="input num"
+                        min="0"
+                        step="any"
+                        placeholder="Ej: 250"
+                      />
+                      <span class="qty-unit" id="pick-qty-unit">g</span>
+                    </div>
+                  </div>
+
+                  <button type="button" class="btn btn-primary" id="add-ingredient-line-btn">
+                    + Agregar
+                  </button>
+                </div>
+
+                <div class="line-items" id="recipe-lines"></div>
+              </div>
+
+              <!-- 3. Extras & Packaging -->
+              <div class="panel-card">
+                <h2 class="panel-title">3. Deco y extras puntuales</h2>
+                <p class="panel-subtitle">
+                  Sumá gastos específicos de este pedido (flores naturales, topper, cintas, láminas, etc.).
+                </p>
+
+                <div class="add-extra-row">
+                  <div class="field">
+                    <label for="extra-desc" class="field-label">Concepto</label>
+                    <input
+                      type="text"
+                      id="extra-desc"
+                      class="input"
+                      placeholder="Ej: Flores naturales / Topper"
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="extra-cost" class="field-label">Costo ($ ARS)</label>
+                    <input
+                      type="number"
+                      id="extra-cost"
+                      class="input num"
+                      min="0"
+                      step="100"
+                      placeholder="3500"
+                    />
+                  </div>
+
+                  <button type="button" class="btn btn-outline" id="add-extra-btn">
+                    + Sumar
+                  </button>
+                </div>
+
+                <div class="line-items" id="extra-lines"></div>
+              </div>
+
+              <!-- 4. Costs, Labor & Margin -->
+              <div class="panel-card">
+                <h2 class="panel-title">4. Gastos operativos, mano de obra y ganancia</h2>
+                <p class="panel-subtitle">
+                  Ajustá tus costos indirectos y el margen para calcular el precio final.
+                </p>
+
+                <div class="form-grid-2" style="margin-bottom: 14px">
+                  <div class="field">
+                    <label for="q-overhead" class="field-label">Gastos operativos (% luz, gas, etc.)</label>
+                    <input
+                      type="number"
+                      id="q-overhead"
+                      class="input num"
+                      min="0"
+                      max="100"
+                      step="1"
+                      value="15"
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="q-labor" class="field-label">Mano de obra ($ ARS)</label>
+                    <input
+                      type="number"
+                      id="q-labor"
+                      class="input num"
+                      min="0"
+                      step="500"
+                      value="12000"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-grid-2" style="margin-bottom: 14px">
+                  <div class="field">
+                    <label for="q-margin" class="field-label">Margen de ganancia (%)</label>
+                    <input
+                      type="number"
+                      id="q-margin"
+                      class="input num"
+                      min="0"
+                      max="500"
+                      step="5"
+                      value="50"
+                    />
+                    <div class="preset-chips" id="margin-presets">
+                      <button type="button" class="chip-btn" data-margin="40">40%</button>
+                      <button type="button" class="chip-btn active" data-margin="50">50%</button>
+                      <button type="button" class="chip-btn" data-margin="70">70%</button>
+                      <button type="button" class="chip-btn" data-margin="100">100%</button>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="q-rounding" class="field-label">Redondeo del precio final</label>
+                    <select id="q-rounding" class="select">
+                      <option value="500">Hacia arriba en $500</option>
+                      <option value="1000">Hacia arriba en $1.000</option>
+                      <option value="0">Sin redondeo (exacto)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="q-notes" class="field-label">Notas internas (solo para vos)</label>
+                  <textarea
+                    id="q-notes"
+                    class="textarea"
+                    rows="2"
+                    placeholder="Ej: dos cortes de relleno (dulce de leche y Bariloche), lleva flores rosas..."
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Live Summary -->
+            <aside class="summary-card">
+              <div>
+                <h2 class="panel-title">Resumen del presupuesto</h2>
+                <p class="panel-subtitle" style="margin-bottom: 0" id="summary-subtitle">
+                  Nueva torta · 20 cm
+                </p>
+              </div>
+
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span>Materias primas</span>
+                  <strong class="num" id="sum-ingredients">$0</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Deco y extras</span>
+                  <strong class="num" id="sum-extras">$0</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Gastos operativos (<span id="sum-overhead-pct">15</span>%)</span>
+                  <strong class="num" id="sum-overhead">$0</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Mano de obra</span>
+                  <strong class="num" id="sum-labor">$0</strong>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row total-cost">
+                  <span>Costo total estimado</span>
+                  <strong class="num" id="sum-total-cost">$0</strong>
+                </div>
+              </div>
+
+              <div class="price-highlight">
+                <div class="price-highlight-label">Precio sugerido al cliente</div>
+                <div class="price-highlight-value num" id="sum-final-price">$0</div>
+                <div class="price-highlight-sub">
+                  <span>Por porción: <strong class="num" id="sum-per-serving">$0</strong></span>
+                  <span class="profit-pill">Ganancia: <span class="num" id="sum-profit">$0</span></span>
+                </div>
+              </div>
+
+              <div class="summary-actions">
+                <button type="button" class="btn btn-primary" id="save-quote-btn">
+                  Guardar presupuesto
+                </button>
+                <button type="button" class="btn btn-sage" id="copy-wa-quote-btn">
+                  Copiar presupuesto para WhatsApp
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" id="reset-calc-btn">
+                  Limpiar calculadora
+                </button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- TAB 2: INGREDIENTS PANTRY -->
+        <section id="tab-ingredients" class="hidden">
+          <div class="panel-card">
+            <div class="section-bar">
+              <div>
+                <h2 class="panel-title">Lista de Materias Primas</h2>
+                <p class="panel-subtitle" style="margin-bottom: 0">
+                  Actualizá el precio de compra de cada envase (kg, litro, docena o unidad). Se guarda automáticamente en la nube.
+                </p>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-sm" id="toggle-new-ing-btn">
+                + Nuevo insumo
+              </button>
+            </div>
+
+            <form class="new-ingredient-box hidden" id="new-ingredient-form">
+              <div class="new-ingredient-grid">
+                <div class="field">
+                  <label for="new-ing-name" class="field-label">Nombre</label>
+                  <input type="text" id="new-ing-name" class="input" placeholder="Ej: Pasta de pistacho" required />
+                </div>
+
+                <div class="field">
+                  <label for="new-ing-cat" class="field-label">Categoría</label>
+                  <select id="new-ing-cat" class="select">
+                    <option value="Lácteos y Huevos">Lácteos y Huevos</option>
+                    <option value="Secos y Harinas">Secos y Harinas</option>
+                    <option value="Chocolates y Dulces">Chocolates y Dulces</option>
+                    <option value="Frutas y Rellenos">Frutas y Rellenos</option>
+                    <option value="Packaging">Packaging</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="new-ing-unit" class="field-label">Unidad</label>
+                  <select id="new-ing-unit" class="select">
+                    <option value="g">Gramos (g)</option>
+                    <option value="ml">Mililitros (ml)</option>
+                    <option value="u">Unidades (u)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="new-ing-pack" class="field-label">Cant. envase</label>
+                  <input type="number" id="new-ing-pack" class="input num" min="1" step="any" placeholder="1000" required />
+                </div>
+
+                <div class="field">
+                  <label for="new-ing-price" class="field-label">Precio ($ ARS)</label>
+                  <input type="number" id="new-ing-price" class="input num" min="0" step="10" placeholder="8500" required />
+                </div>
+
+                <button type="submit" class="btn btn-primary">Guardar</button>
+              </div>
+            </form>
+
+            <div class="section-bar" style="margin-bottom: 12px">
+              <div class="filter-row" id="ing-category-filters" style="margin-bottom: 0"></div>
+              <input
+                type="search"
+                id="ing-search"
+                class="input"
+                style="max-width: 260px"
+                placeholder="Buscar insumo..."
+              />
+            </div>
+
+            <div class="ingredients-list" id="ingredients-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: SAVED QUOTES HISTORY -->
+        <section id="tab-quotes" class="hidden">
+          <div class="panel-card">
+            <div class="section-bar">
+              <div>
+                <h2 class="panel-title">Presupuestos Guardados</h2>
+                <p class="panel-subtitle" style="margin-bottom: 0">
+                  Reutilizá recetas como plantilla o recalculá presupuestos viejos con tus precios actuales.
+                </p>
+              </div>
+
+              <div style="display: flex; gap: 10px; flex-wrap: wrap">
+                <input
+                  type="search"
+                  id="quotes-search"
+                  class="input"
+                  style="width: 230px"
+                  placeholder="Buscar torta o cliente..."
+                />
+                <button type="button" class="btn btn-outline btn-sm" id="export-backup-btn">
+                  Exportar respaldo JSON
+                </button>
+              </div>
+            </div>
+
+            <div class="quotes-grid" id="quotes-grid"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script defer src="/presupuestos/app.js"></script>
+  </body>
+</html>

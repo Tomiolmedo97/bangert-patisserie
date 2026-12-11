@@ -25,13 +25,21 @@ Proyecto estático liviano sin pasos de build (HTML5 + CSS3 + JavaScript vanilla
 - `js/products.js` — Catálogo de 18 tortas reales con fotos locales, categorías, diámetros y descripciones basadas en las publicaciones de Instagram.
 - `js/app.js` — Renderizado del catálogo, filtros por categoría con contadores, buscador sin sensibilidad a tildes, modal interactivo de personalización y generación dinámica de enlaces `https://wa.me/...`.
 - `assets/images/` — Logo oficial y 18 fotografías reales descargadas del perfil de Instagram.
+- `presupuestos/` — Aplicación paralela privada en `/presupuestos` (`index.html`, `styles.css`, `app.js`) con login, calculadora de costos por materia prima, gestión de insumos/precios e historial de presupuestos.
+- `api/` — Vercel Functions (`api/presupuestos-auth.js`, `api/presupuestos-data.js`, `api/_lib/session.js`) para autenticación con cookies `HttpOnly` firmadas (HMAC-SHA256) y persistencia en **Vercel Blob privado** (`bangert-presupuestos-store`).
+- `vercel.json` y `package.json` — Configuración de URLs limpias (`cleanUrls: true`) y dependencia `@vercel/blob`.
 
-## 4. Funcionalidades Actuales (v1)
-1. **Catálogo con fotos reales** dividido en categorías: *Clásicas & Tartas*, *Cheesecakes*, *Personalizadas* y *Sin Azúcar*.
+## 4. Funcionalidades Actuales (v2)
+1. **Catálogo público con fotos reales** dividido en categorías: *Clásicas & Tartas*, *Cheesecakes*, *Personalizadas* y *Sin Azúcar*.
 2. **Filtros por categoría y buscador en tiempo real.**
 3. **Pedido directo por WhatsApp** desde cada tarjeta del catálogo con mensaje prearmado.
 4. **Modal de detalle y personalización** para elegir tamaño (`20 cm` / `26 cm`), ingresar nombre, fecha estimada (mínimo 48 hs de anticipación) y aclaraciones/dedicatoria antes de abrir WhatsApp.
 5. **Secciones informativas:** Tortas personalizadas y rellenos, guía *Cómo hacer tu pedido* (48 hs de anticipación, retiro en San Miguel) e *Historia* del emprendimiento.
+6. **Taller de Presupuestos privado (`/presupuestos`):**
+   - Acceso protegido con usuario y contraseña configurados en variables de entorno privadas de Vercel (`PRESUPUESTOS_USER`, `PRESUPUESTOS_PASS`, `PRESUPUESTOS_SESSION_SECRET`).
+   - Gestión de materias primas (envase, unidad `g`/`ml`/`u`, precio actual y cálculo automático por gramo/unidad).
+   - Calculadora de tortas con insumos, deco/extras puntuales, % gastos operativos, mano de obra, % margen de ganancia y redondeo inteligente.
+   - Historial sincronizado en la nube (Vercel Blob privado) con acciones de editar, recalcular a precios actuales, duplicar, exportar respaldo JSON y copiar presupuesto formateado para enviar al cliente por WhatsApp.
 
 ## 5. Pendientes / Próximas Mejoras
 - [ ] Configurar el número real de WhatsApp en `js/config.js` (actualmente tiene el placeholder `5491100000000`).
