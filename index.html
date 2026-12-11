@@ -48,6 +48,23 @@
         </nav>
 
         <div class="header-actions">
+          <button
+            type="button"
+            class="cart-header-btn"
+            id="cart-open-btn"
+            aria-label="Abrir mi pedido"
+            aria-controls="cart-drawer"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="cart-header-label">Mi pedido</span>
+            <span class="cart-badge" id="header-cart-count">0</span>
+          </button>
+
           <a href="#" class="btn btn-primary btn-sm header-cta-desktop" data-wa-general>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path
@@ -207,7 +224,7 @@
             <h2 class="section-heading">Nuestras <em>creaciones</em></h2>
             <p class="section-lead">
               Todas las fotos corresponden a tortas reales elaboradas en nuestro taller.
-              Elegí tu favorita para pedirla directo por WhatsApp o personalizá tu encargo.
+              Sumá una o varias tortas a tu pedido y envialo todo junto por WhatsApp.
             </p>
           </header>
 
@@ -295,19 +312,19 @@
           <div class="steps-grid">
             <article class="step-card">
               <span class="step-num">01</span>
-              <h3 class="step-title">Elegí tu torta</h3>
+              <h3 class="step-title">Armá tu pedido</h3>
               <p class="step-desc">
-                Recorré el catálogo, seleccioná el tamaño (20 cm o 26 cm) y tocá en
-                <strong>Pedir por WhatsApp</strong> o <strong>Personalizar</strong>.
+                Recorré el catálogo, elegí una o varias tortas, seleccioná el tamaño
+                (20 cm o 26 cm) y sumalas con <strong>Agregar</strong> o <strong>Personalizar</strong>.
               </p>
             </article>
 
             <article class="step-card">
               <span class="step-num">02</span>
-              <h3 class="step-title">Escribinos con 48 hs</h3>
+              <h3 class="step-title">Enviá todo por WhatsApp</h3>
               <p class="step-desc">
-                Tu mensaje ya sale armado. Solo indicanos tu nombre completo, qué deseás
-                encargar y para qué fecha lo necesitás.
+                Abrí <strong>Mi pedido</strong>, completá tu nombre y fecha estimada (con
+                48 hs de anticipación) y enviá el detalle completo en un solo mensaje.
               </p>
             </article>
 
@@ -420,7 +437,7 @@
     </footer>
 
     <!-- Floating WhatsApp Shortcut -->
-    <a href="#" class="wa-float" data-wa-general aria-label="Consultar por WhatsApp">
+    <a href="#" class="wa-float" id="wa-float" data-wa-general aria-label="Consultar por WhatsApp">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path
           d="M12.03 2C6.51 2 2.02 6.49 2.02 12c0 1.94.56 3.75 1.52 5.29L2 22l4.86-1.51A9.94 9.94 0 0 0 12.03 22C17.55 22 22 17.51 22 12S17.55 2 12.03 2Zm5.84 14.12c-.25.7-1.45 1.33-2.01 1.41-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.04-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.17 1.42Z"
@@ -429,7 +446,24 @@
       <span class="wa-float-label">Pedir por WhatsApp</span>
     </a>
 
-    <!-- Product Detail & WhatsApp Order Modal -->
+    <!-- Floating Cart Shortcut (visible when cart has items) -->
+    <button
+      type="button"
+      class="cart-float"
+      id="cart-float"
+      aria-label="Ver mi pedido"
+      aria-controls="cart-drawer"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <path d="M16 10a4 4 0 0 1-8 0" />
+      </svg>
+      <span class="cart-float-text" id="cart-float-text">Ver pedido (0)</span>
+    </button>
+
+    <!-- Product Detail & Add to Order Modal -->
     <div
       class="modal-backdrop"
       id="product-modal"
@@ -462,26 +496,17 @@
               <div class="size-options" id="modal-size-options"></div>
             </div>
 
-            <div class="form-row">
-              <div>
-                <label for="order-name" class="form-label">Tu nombre</label>
-                <input
-                  type="text"
-                  id="order-name"
-                  class="form-input"
-                  placeholder="Ej: Sofía"
-                  autocomplete="name"
-                />
-              </div>
-
-              <div>
-                <label for="order-date" class="form-label">¿Para qué fecha?</label>
-                <input type="date" id="order-date" class="form-input" />
+            <div class="qty-field">
+              <span class="form-label">Cantidad</span>
+              <div class="qty-stepper" role="group" aria-label="Cantidad de tortas">
+                <button type="button" class="qty-btn" id="modal-qty-minus" aria-label="Restar una unidad">−</button>
+                <span class="qty-value" id="modal-qty-value" aria-live="polite">1</span>
+                <button type="button" class="qty-btn" id="modal-qty-plus" aria-label="Sumar una unidad">+</button>
               </div>
             </div>
 
             <div>
-              <label for="order-notes" class="form-label">Aclaraciones o dedicatoria</label>
+              <label for="order-notes" class="form-label">Aclaraciones o dedicatoria (opcional)</label>
               <textarea
                 id="order-notes"
                 class="form-textarea"
@@ -493,18 +518,106 @@
               Recordá realizar tu pedido con al menos 48 hs de anticipación.
             </p>
 
-            <button type="submit" class="btn btn-whatsapp modal-submit">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M12.03 2C6.51 2 2.02 6.49 2.02 12c0 1.94.56 3.75 1.52 5.29L2 22l4.86-1.51A9.94 9.94 0 0 0 12.03 22C17.55 22 22 17.51 22 12S17.55 2 12.03 2Zm5.84 14.12c-.25.7-1.45 1.33-2.01 1.41-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.04-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.17 1.42Z"
-                />
-              </svg>
-              <span>Enviar pedido por WhatsApp</span>
-            </button>
+            <div class="modal-actions">
+              <button type="submit" class="btn btn-primary modal-submit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+                <span>Agregar a mi pedido</span>
+              </button>
+
+              <button type="button" class="btn btn-whatsapp modal-direct-wa" id="modal-direct-wa">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12.03 2C6.51 2 2.02 6.49 2.02 12c0 1.94.56 3.75 1.52 5.29L2 22l4.86-1.51A9.94 9.94 0 0 0 12.03 22C17.55 22 22 17.51 22 12S17.55 2 12.03 2Zm5.84 14.12c-.25.7-1.45 1.33-2.01 1.41-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.04-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.17 1.42Z"
+                  />
+                </svg>
+                <span>Pedir solo esta por WhatsApp</span>
+              </button>
+            </div>
           </form>
         </div>
       </div>
     </div>
+
+    <!-- Multi-Order Cart Slide-Over Drawer -->
+    <div
+      class="cart-backdrop"
+      id="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="cart-drawer-title"
+    >
+      <aside class="cart-panel">
+        <header class="cart-panel-header">
+          <div>
+            <span class="kicker">Pedido múltiple</span>
+            <h2 class="cart-panel-title" id="cart-drawer-title">Tu pedido</h2>
+          </div>
+          <div class="cart-panel-header-actions">
+            <button type="button" class="cart-clear-btn" id="cart-clear-btn" hidden>
+              Vaciar
+            </button>
+            <button type="button" class="cart-close-btn" id="cart-close-btn" aria-label="Cerrar tu pedido">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="cart-panel-body" id="cart-items-container"></div>
+
+        <form class="cart-checkout-form" id="cart-checkout-form" hidden>
+          <div class="form-row">
+            <div>
+              <label for="cart-customer-name" class="form-label">Tu nombre</label>
+              <input
+                type="text"
+                id="cart-customer-name"
+                class="form-input"
+                placeholder="Ej: Sofía"
+                autocomplete="name"
+              />
+            </div>
+
+            <div>
+              <label for="cart-order-date" class="form-label">¿Para qué fecha?</label>
+              <input type="date" id="cart-order-date" class="form-input" />
+            </div>
+          </div>
+
+          <div>
+            <label for="cart-general-notes" class="form-label">Aclaraciones del pedido (opcional)</label>
+            <textarea
+              id="cart-general-notes"
+              class="form-textarea"
+              placeholder="Ej: horario estimado de retiro o comentario general..."
+            ></textarea>
+          </div>
+
+          <p class="form-hint">
+            Recordá realizar tu pedido con al menos 48 hs de anticipación.
+          </p>
+
+          <button type="submit" class="btn btn-whatsapp cart-submit-btn" id="cart-submit-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12.03 2C6.51 2 2.02 6.49 2.02 12c0 1.94.56 3.75 1.52 5.29L2 22l4.86-1.51A9.94 9.94 0 0 0 12.03 22C17.55 22 22 17.51 22 12S17.55 2 12.03 2Zm5.84 14.12c-.25.7-1.45 1.33-2.01 1.41-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.04-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.17 1.42Z"
+              />
+            </svg>
+            <span id="cart-submit-label">Enviar pedido por WhatsApp</span>
+          </button>
+        </form>
+      </aside>
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <script defer src="js/config.js"></script>
     <script defer src="js/products.js"></script>
