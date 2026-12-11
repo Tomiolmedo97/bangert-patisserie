@@ -15,8 +15,8 @@ window.BANGERT_CONFIG = {
   founderEducation: 'Egresada en EAG',
   anticipationHours: 48,
 
-  // TODO: Reemplazar con el número real de WhatsApp (código de país + 9 + código de área + número)
-  whatsappNumber: '5491100000000',
+  // Número de WhatsApp en formato internacional (código de país + 9 + código de área + número)
+  whatsappNumber: '5491154048006',
 
   // Tamaños disponibles y porciones aproximadas
   sizes: [

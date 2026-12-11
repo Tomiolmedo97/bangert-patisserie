@@ -42,7 +42,7 @@ Proyecto estático liviano sin pasos de build (HTML5 + CSS3 + JavaScript vanilla
    - Historial sincronizado en la nube (Vercel Blob privado) con acciones de editar, recalcular a precios actuales, duplicar, exportar respaldo JSON y copiar presupuesto formateado para enviar al cliente por WhatsApp.
 
 ## 5. Pendientes / Próximas Mejoras
-- [ ] Configurar el número real de WhatsApp en `js/config.js` (actualmente tiene el placeholder `5491100000000`).
+- [x] Configurar el número real de WhatsApp en `js/config.js` (`5491154048006`).
 - [ ] Evaluar incorporación de precios o rangos orientativos por tamaño.
 - [ ] Agregar carrito / lista múltiple si se desea encargar más de una torta en un mismo mensaje de WhatsApp.
 - [ ] Sumar más fotografías de catálogo, galería de clientes o sección de preguntas frecuentes (medios de pago, conservación, retiros).
