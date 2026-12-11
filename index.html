@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bangert Patisserie — Pastelería Artesanal &amp; Tortas a Pedido</title>
+    <meta
+      name="description"
+      content="Pastelería artesanal en San Miguel, Buenos Aires. Descubrí nuestro catálogo de tortas clásicas, cheesecakes, opciones sin azúcar y tortas personalizadas hechas a pedido."
+    />
+
+    <!-- Favicon con el logo real -->
+    <link rel="icon" type="image/jpeg" href="assets/images/logo-bangert.jpg" />
+
+    <!-- Google Fonts: Cormorant Garamond (Editorial Serif) + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#inicio" class="brand-link" aria-label="Bangert Patisserie Inicio">
+          <img
+            src="assets/images/logo-bangert.jpg"
+            alt="Logo Bangert Patisserie"
+            class="brand-logo-circle"
+            width="48"
+            height="48"
+          />
+          <span class="brand-text">
+            <span class="brand-name">Bangert</span>
+            <span class="brand-sub">Pâtisserie</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Navegación principal">
+          <a href="#catalogo" class="nav-link">Catálogo</a>
+          <a href="#personalizadas" class="nav-link">Personalizadas</a>
+          <a href="#como-pedir" class="nav-link">Cómo pedir</a>
+          <a href="#nosotros" class="nav-link">Historia</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#" class="btn btn-primary btn-sm header-cta-desktop" data-wa-general>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12.03 2C6.51 2 2.02 6.49 2.02 12c0 1.94.56 3.75 1.52 5.29L2 22l4.86-1.51A9.94 9.94 0 0 0 12.03 22C17.55 22 22 17.51 22 12S17.55 2 12.03 2Zm5.84 14.12c-.25.7-1.45 1.33-2.01 1.41-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.04-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.17 1.42Z"
+              />
+            </svg>
+            <span>Hacer pedido</span>
+          </a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-list" aria-label="Navegación móvil">
+          <a href="#catalogo" class="mobile-nav-link">Catálogo de Tortas</a>
+          <a href="#personalizadas" class="mobile-nav-link">Tortas Personalizadas</a>
+          <a href="#como-pedir" class="mobile-nav-link">Cómo hacer tu pedido</a>
+          <a href="#nosotros" class="mobile-nav-link">Nuestra Historia</a>
+        </nav>
+        <a href="#" class="btn btn-whatsapp" style="width: 100%" data-wa-general>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12.03 2C6.51 2 2.02 6.49 2.02 12c0 1.94.56 3.75 1.52 5.29L2 22l4.86-1.51A9.94 9.94 0 0 0 12.03 22C17.55 22 22 17.51 22 12S17.55 2 12.03 2Zm5.84 14.12c-.25.7-1.45 1.33-2.01 1.41-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.04-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.17 1.42Z"
+            />
+          </svg>
+          <span>Pedir por WhatsApp</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="kicker">Pastelería Artesanal · San Miguel</span>
+            <h1 class="hero-title">
+              Cada torta hecha para volver <em>especial</em> tu momento.
+            </h1>
+            <p class="hero-subtitle">
+              Tartas clásicas, cheesecakes cremosos, opciones sin azúcar y tortas
+              personalizadas elaboradas de forma artesanal por pedido en San Miguel,
+              Buenos Aires.
+            </p>
+            <div class="hero-cta-group">
+              <a href="#catalogo" class="btn btn-primary">Explorar catálogo</a>
+              <a href="#" class="btn btn-outline" data-wa-general>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12.03 2C6.51 2 2.02 6.49 2.02 12c0 1.94.56 3.75 1.52 5.29L2 22l4.86-1.51A9.94 9.94 0 0 0 12.03 22C17.55 22 22 17.51 22 12S17.55 2 12.03 2Zm5.84 14.12c-.25.7-1.45 1.33-2.01 1.41-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.04-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.17 1.42Z"
+                  />
+                </svg>
+                <span>Consultar por WhatsApp</span>
+              </a>
+            </div>
+            <div class="hero-meta">
+              <span class="hero-meta-item">
+                <span class="hero-meta-dot"></span>
+                Egresada en EAG
+              </span>
+              <span class="hero-meta-item">
+                <span class="hero-meta-dot"></span>
+                Pedidos con 48 hs de anticipación
+              </span>
+              <span class="hero-meta-item">
+                <span class="hero-meta-dot"></span>
+                Elaboración 100% artesanal
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <figure class="hero-photo-main">
+              <img
+                src="assets/images/torta-personalizada-durazno.jpg"
+                alt="Torta artesanal semi-naked con flores naturales de Bangert Patisserie"
+                width="720"
+                height="900"
+              />
+            </figure>
+
+            <div class="hero-side-stack">
+              <div class="hero-logo-card">
+                <img
+                  src="assets/images/logo-bangert.jpg"
+                  alt="Bangert Pâtisserie — Pastelería Artesanal"
+                  width="400"
+                  height="400"
+                />
+              </div>
+              <figure class="hero-photo-secondary">
+                <img
+                  src="assets/images/cheesecake-pistacho.jpg"
+                  alt="Cheesecake de pistacho artesanal de Bangert Patisserie"
+                  width="400"
+                  height="400"
+                />
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subtle Patisserie Details Strip -->
+      <div class="patisserie-strip">
+        <div class="container strip-list">
+          <div class="strip-item">
+            <span class="strip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15 14" />
+              </svg>
+            </span>
+            <span>Pedidos con <strong>48 hs</strong> de anticipación</span>
+          </div>
+          <div class="strip-item">
+            <span class="strip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4M5 12h14M6 12v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7" />
+                <path d="M8 12V9a4 4 0 0 1 8 0v3" />
+              </svg>
+            </span>
+            <span>Tamaños en <strong>20 cm</strong> y <strong>26 cm</strong> de diámetro</span>
+          </div>
+          <div class="strip-item">
+            <span class="strip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <span>Retiros en <strong>San Miguel, Buenos Aires</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catalog Section -->
+      <section class="catalog-section" id="catalogo">
+        <div class="container">
+          <header class="catalog-header">
+            <span class="kicker">Catálogo</span>
+            <h2 class="section-heading">Nuestras <em>creaciones</em></h2>
+            <p class="section-lead">
+              Todas las fotos corresponden a tortas reales elaboradas en nuestro taller.
+              Elegí tu favorita para pedirla directo por WhatsApp o personalizá tu encargo.
+            </p>
+          </header>
+
+          <div class="catalog-controls">
+            <div class="filter-pills" id="filter-pills" role="group" aria-label="Filtrar por categoría"></div>
+
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="20" y1="20" x2="16.65" y2="16.65" />
+              </svg>
+              <label for="catalog-search" class="sr-only">Buscar torta</label>
+              <input
+                type="search"
+                id="catalog-search"
+                class="search-input"
+                placeholder="Buscar torta, sabor o relleno..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="catalog-grid" id="catalog-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Custom Cakes Banner -->
+      <section class="custom-banner-section" id="personalizadas">
+        <div class="container">
+          <div class="custom-banner">
+            <div class="custom-banner-text">
+              <span class="kicker">A tu medida</span>
+              <h2 class="section-heading">
+                ¿Buscás una torta <em>personalizada</em>?
+              </h2>
+              <p class="section-lead">
+                Diseñamos tortas únicas para cumpleaños, bautismos y celebraciones
+                especiales. Elegí bizcocho de vainilla o chocolate y combiná dos cortes
+                de relleno artesanal:
+              </p>
+
+              <div class="fillings-list" id="fillings-list"></div>
+
+              <a href="#" class="btn btn-primary" data-wa-custom>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12.03 2C6.51 2 2.02 6.49 2.02 12c0 1.94.56 3.75 1.52 5.29L2 22l4.86-1.51A9.94 9.94 0 0 0 12.03 22C17.55 22 22 17.51 22 12S17.55 2 12.03 2Zm5.84 14.12c-.25.7-1.45 1.33-2.01 1.41-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.04-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.17 1.42Z"
+                  />
+                </svg>
+                <span>Cotizar mi torta por WhatsApp</span>
+              </a>
+            </div>
+
+            <div class="custom-banner-gallery">
+              <img
+                src="assets/images/torta-personalizada-vintage.jpg"
+                alt="Torta personalizada estilo vintage"
+                loading="lazy"
+                width="420"
+                height="420"
+              />
+              <img
+                src="assets/images/torta-personalizada-bautismo.jpg"
+                alt="Torta personalizada de bautismo"
+                loading="lazy"
+                width="420"
+                height="420"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How to Order -->
+      <section class="how-section" id="como-pedir">
+        <div class="container">
+          <header class="how-header">
+            <span class="kicker">Simple y directo</span>
+            <h2 class="section-heading">¿Cómo hacer tu <em>pedido</em>?</h2>
+            <p class="section-lead">
+              Trabajamos únicamente por encargo para garantizar frescura en cada elaboración.
+            </p>
+          </header>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-num">01</span>
+              <h3 class="step-title">Elegí tu torta</h3>
+              <p class="step-desc">
+                Recorré el catálogo, seleccioná el tamaño (20 cm o 26 cm) y tocá en
+                <strong>Pedir por WhatsApp</strong> o <strong>Personalizar</strong>.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <span class="step-num">02</span>
+              <h3 class="step-title">Escribinos con 48 hs</h3>
+              <p class="step-desc">
+                Tu mensaje ya sale armado. Solo indicanos tu nombre completo, qué deseás
+                encargar y para qué fecha lo necesitás.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <span class="step-num">03</span>
+              <h3 class="step-title">Coordinamos y retirás</h3>
+              <p class="step-desc">
+                Confirmamos disponibilidad, medio de pago y el horario para retirar tu
+                pedido recién hecho en San Miguel, Buenos Aires.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- About / Brand Story -->
+      <section class="about-section" id="nosotros">
+        <div class="container about-grid">
+          <div class="about-logo-frame">
+            <img
+              src="assets/images/logo-bangert.jpg"
+              alt="Logo oficial de Bangert Patisserie — Pastelería Artesanal"
+              loading="lazy"
+              width="520"
+              height="520"
+            />
+          </div>
+
+          <div class="about-content">
+            <span class="kicker">Sobre Bangert Patisserie</span>
+            <h2 class="section-heading">
+              Hecho con amor, técnica y <em>dedicación</em>.
+            </h2>
+
+            <blockquote class="about-quote">
+              “Que cada torta no sea solo rica, sino especial. Que pueda acompañar un
+              abrazo o ser un mimo para alguien.”
+            </blockquote>
+
+            <p class="about-text">
+              Bangert Patisserie nació de un sueño impulsado por el cariño de la familia y
+              los amigos, combinando la formación profesional en la Escuela Argentina de
+              Gastronomía (EAG) con el cuidado de la pastelería casera. Cada pieza se
+              hornea por pedido con ingredientes seleccionados para endulzar tus momentos
+              más lindos.
+            </p>
+
+            <div class="about-badges">
+              <span class="about-badge">Egresada en EAG</span>
+              <span class="about-badge">San Miguel, Buenos Aires</span>
+              <a href="#" class="about-badge" data-ig-link>Instagram @bangert.patisserie</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#inicio" class="brand-link">
+              <img
+                src="assets/images/logo-bangert.jpg"
+                alt="Logo Bangert Patisserie"
+                class="brand-logo-circle"
+                width="48"
+                height="48"
+              />
+              <span class="brand-text">
+                <span class="brand-name">Bangert</span>
+                <span class="brand-sub">Pâtisserie</span>
+              </span>
+            </a>
+            <p class="footer-brand-desc">
+              Pastelería artesanal a pedido en San Miguel, Buenos Aires. Tartas clásicas,
+              cheesecakes, opciones sin azúcar y tortas personalizadas.
+            </p>
+          </div>
+
+          <div class="footer-cols">
+            <div class="footer-col">
+              <h4>Navegación</h4>
+              <ul class="footer-links">
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#personalizadas">Personalizadas</a></li>
+                <li><a href="#como-pedir">Cómo pedir</a></li>
+                <li><a href="#nosotros">Nuestra Historia</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h4>Contacto</h4>
+              <ul class="footer-links">
+                <li><a href="#" data-wa-general>WhatsApp Pedidos</a></li>
+                <li><a href="#" data-ig-link>@bangert.patisserie</a></li>
+                <li>San Miguel, Buenos Aires</li>
+                <li>Pedidos con 48 hs de anticipación</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© Bangert Patisserie · Pastelería Artesanal</span>
+          <span>Hecho con dedicación en San Miguel, Buenos Aires</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Shortcut -->
+    <a href="#" class="wa-float" data-wa-general aria-label="Consultar por WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M12.03 2C6.51 2 2.02 6.49 2.02 12c0 1.94.56 3.75 1.52 5.29L2 22l4.86-1.51A9.94 9.94 0 0 0 12.03 22C17.55 22 22 17.51 22 12S17.55 2 12.03 2Zm5.84 14.12c-.25.7-1.45 1.33-2.01 1.41-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.04-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.17 1.42Z"
+        />
+      </svg>
+      <span class="wa-float-label">Pedir por WhatsApp</span>
+    </a>
+
+    <!-- Product Detail & WhatsApp Order Modal -->
+    <div
+      class="modal-backdrop"
+      id="product-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-dialog">
+        <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar detalle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+
+        <div class="modal-media">
+          <img id="modal-img" src="" alt="" />
+        </div>
+
+        <div class="modal-content">
+          <span class="product-category" id="modal-category"></span>
+          <h3 class="modal-title" id="modal-title"></h3>
+          <p class="modal-desc" id="modal-desc"></p>
+          <div class="modal-highlights" id="modal-highlights"></div>
+
+          <form class="order-form" id="order-form">
+            <div>
+              <span class="form-label">Elegí el tamaño</span>
+              <div class="size-options" id="modal-size-options"></div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="order-name" class="form-label">Tu nombre</label>
+                <input
+                  type="text"
+                  id="order-name"
+                  class="form-input"
+                  placeholder="Ej: Sofía"
+                  autocomplete="name"
+                />
+              </div>
+
+              <div>
+                <label for="order-date" class="form-label">¿Para qué fecha?</label>
+                <input type="date" id="order-date" class="form-input" />
+              </div>
+            </div>
+
+            <div>
+              <label for="order-notes" class="form-label">Aclaraciones o dedicatoria</label>
+              <textarea
+                id="order-notes"
+                class="form-textarea"
+                placeholder="Ej: dedicatoria especial, rellenos o consulta..."
+              ></textarea>
+            </div>
+
+            <p class="form-hint">
+              Recordá realizar tu pedido con al menos 48 hs de anticipación.
+            </p>
+
+            <button type="submit" class="btn btn-whatsapp modal-submit">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12.03 2C6.51 2 2.02 6.49 2.02 12c0 1.94.56 3.75 1.52 5.29L2 22l4.86-1.51A9.94 9.94 0 0 0 12.03 22C17.55 22 22 17.51 22 12S17.55 2 12.03 2Zm5.84 14.12c-.25.7-1.45 1.33-2.01 1.41-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.04-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.17 1.42Z"
+                />
+              </svg>
+              <span>Enviar pedido por WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script defer src="js/config.js"></script>
+    <script defer src="js/products.js"></script>
+    <script defer src="js/app.js"></script>
+  </body>
+</html>
