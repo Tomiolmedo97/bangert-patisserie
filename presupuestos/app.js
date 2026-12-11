@@ -62,6 +62,7 @@
     ingSearch: '',
     quotesSearch: '',
     editingQuoteId: null,
+    editingIngredientId: null,
     draft: createEmptyDraft(DEFAULT_SETTINGS),
   };
 
@@ -146,6 +147,9 @@
     resetCalcBtn: document.getElementById('reset-calc-btn'),
     toggleNewIngBtn: document.getElementById('toggle-new-ing-btn'),
     newIngredientForm: document.getElementById('new-ingredient-form'),
+    ingFormTitle: document.getElementById('ing-form-title'),
+    cancelIngFormBtn: document.getElementById('cancel-ing-form-btn'),
+    ingFormSubmit: document.getElementById('ing-form-submit'),
     newIngName: document.getElementById('new-ing-name'),
     newIngCat: document.getElementById('new-ing-cat'),
     newIngUnit: document.getElementById('new-ing-unit'),
@@ -633,9 +637,10 @@
     }
 
     el.ingredientsList.innerHTML = filtered
-      .map(
-        (ing) => `
-          <div class="ingredient-row">
+      .map((ing) => {
+        const isEditing = state.editingIngredientId === ing.id;
+        return `
+          <div class="ingredient-row ${isEditing ? 'is-editing' : ''}">
             <div>
               <div class="line-item-name">${escapeHtml(ing.name)}</div>
               <span class="ingredient-cat">${escapeHtml(ing.category)}</span>
@@ -662,16 +667,24 @@
               ${formatUnitCost(ing)}
             </div>
 
-            <button
-              type="button"
-              class="btn-danger-ghost"
-              data-delete-ing="${escapeHtml(ing.id)}"
-              title="Eliminar insumo"
-              aria-label="Eliminar ${escapeHtml(ing.name)}"
-            >✕</button>
+            <div class="ingredient-row-actions">
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                data-edit-ing="${escapeHtml(ing.id)}"
+                aria-label="Editar ${escapeHtml(ing.name)}"
+              >Editar</button>
+              <button
+                type="button"
+                class="btn-danger-ghost"
+                data-delete-ing="${escapeHtml(ing.id)}"
+                title="Eliminar insumo"
+                aria-label="Eliminar ${escapeHtml(ing.name)}"
+              >✕</button>
+            </div>
           </div>
-        `
-      )
+        `;
+      })
       .join('');
   }
 
@@ -1104,12 +1117,46 @@
     el.cancelEditBtn.addEventListener('click', resetCalculator);
 
     // Ingredients Pantry Tab
+    const closeIngredientForm = () => {
+      state.editingIngredientId = null;
+      el.newIngredientForm.reset();
+      el.newIngredientForm.classList.add('hidden');
+      renderIngredientsTab();
+    };
+
+    const openIngredientForm = (ing = null) => {
+      if (ing) {
+        state.editingIngredientId = ing.id;
+        el.ingFormTitle.textContent = `Editando: ${ing.name}`;
+        el.ingFormSubmit.textContent = 'Guardar cambios';
+        el.newIngName.value = ing.name;
+        el.newIngCat.value = ing.category;
+        el.newIngUnit.value = ing.unit;
+        el.newIngPack.value = ing.packQty;
+        el.newIngPrice.value = ing.price;
+      } else {
+        state.editingIngredientId = null;
+        el.newIngredientForm.reset();
+        el.ingFormTitle.textContent = 'Nuevo insumo';
+        el.ingFormSubmit.textContent = 'Guardar insumo';
+      }
+
+      el.newIngredientForm.classList.remove('hidden');
+      renderIngredientsTab();
+      el.newIngredientForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      el.newIngName.focus();
+    };
+
     el.toggleNewIngBtn.addEventListener('click', () => {
-      el.newIngredientForm.classList.toggle('hidden');
-      if (!el.newIngredientForm.classList.contains('hidden')) {
-        el.newIngName.focus();
+      const isHidden = el.newIngredientForm.classList.contains('hidden');
+      if (isHidden || state.editingIngredientId) {
+        openIngredientForm(null);
+      } else {
+        closeIngredientForm();
       }
     });
+
+    el.cancelIngFormBtn.addEventListener('click', closeIngredientForm);
 
     el.newIngredientForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -1118,11 +1165,35 @@
       const price = Number(el.newIngPrice.value);
       if (!name || !packQty || packQty <= 0 || Number.isNaN(price)) return;
 
+      const category = el.newIngCat.value;
+      const unit = el.newIngUnit.value;
+
+      if (state.editingIngredientId) {
+        const existing = getIngredientById(state.editingIngredientId);
+        if (existing) {
+          existing.name = name;
+          existing.category = category;
+          existing.unit = unit;
+          existing.packQty = packQty;
+          existing.price = price;
+        }
+        state.editingIngredientId = null;
+        el.newIngredientForm.reset();
+        el.newIngredientForm.classList.add('hidden');
+        renderIngredientPicker();
+        renderRecipeLines();
+        renderSummary();
+        renderIngredientsTab();
+        scheduleCloudSave();
+        showToast(`"${name}" actualizado ✓`);
+        return;
+      }
+
       state.ingredients.push({
         id: uid('ing'),
         name,
-        category: el.newIngCat.value,
-        unit: el.newIngUnit.value,
+        category,
+        unit,
         packQty,
         price,
       });
@@ -1155,6 +1226,10 @@
       if (!ing) return;
       ing.price = Math.max(0, Number(input.value) || 0);
 
+      if (state.editingIngredientId === ing.id) {
+        el.newIngPrice.value = ing.price;
+      }
+
       const unitTag = el.ingredientsList.querySelector(`[data-unit-cost-id="${CSS.escape(ing.id)}"]`);
       if (unitTag) unitTag.textContent = formatUnitCost(ing);
 
@@ -1165,6 +1240,13 @@
     });
 
     el.ingredientsList.addEventListener('click', (e) => {
+      const editBtn = e.target.closest('[data-edit-ing]');
+      if (editBtn) {
+        const ing = getIngredientById(editBtn.dataset.editIng);
+        if (ing) openIngredientForm(ing);
+        return;
+      }
+
       const btn = e.target.closest('[data-delete-ing]');
       if (!btn) return;
       const id = btn.dataset.deleteIng;
@@ -1173,6 +1255,11 @@
       if (!window.confirm(`¿Eliminar "${ing.name}" de tu lista de materias primas?`)) return;
 
       state.ingredients = state.ingredients.filter((item) => item.id !== id);
+      if (state.editingIngredientId === id) {
+        state.editingIngredientId = null;
+        el.newIngredientForm.reset();
+        el.newIngredientForm.classList.add('hidden');
+      }
       renderCounters();
       renderIngredientPicker();
       renderIngredientsTab();

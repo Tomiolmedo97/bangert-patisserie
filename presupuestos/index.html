@@ -456,6 +456,12 @@
             </div>
 
             <form class="new-ingredient-box hidden" id="new-ingredient-form">
+              <div class="ing-form-header">
+                <span class="ing-form-title" id="ing-form-title">Nuevo insumo</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="cancel-ing-form-btn">
+                  Cancelar
+                </button>
+              </div>
               <div class="new-ingredient-grid">
                 <div class="field">
                   <label for="new-ing-name" class="field-label">Nombre</label>
@@ -492,7 +498,7 @@
                   <input type="number" id="new-ing-price" class="input num" min="0" step="10" placeholder="8500" required />
                 </div>
 
-                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="submit" class="btn btn-primary" id="ing-form-submit">Guardar</button>
               </div>
             </form>
 
